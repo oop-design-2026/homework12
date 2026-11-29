@@ -1,0 +1,61 @@
+=== Problem 1: Functor ===
+[Multiplier / Adder]
+twice(7) = 14
+timesK(7) = -14
+plus10(7) = 17
+[applyEach]
+square: 9 16 36 0
+timesK: -6 8 -12 0
+minus1: 2 -5 5 -1
+[Accumulator]
+running: 3 -1 5 5
+total = 5, count = 4
+[CloserTo]
+closer to -1: 0 -4 3 6
+[InRange<T>]
+data in [10, 20] = 0
+normal temps = 3
+words in [b, h] = 3
+=== Problem 2: STL Functors ===
+[Sort by name]
+Xavier 20250002 59
+Yuna 20250001 100
+Zoe 20250003 100
+[Sort by id]
+Yuna 20250001 100
+Xavier 20250002 59
+Zoe 20250003 100
+[Sort by score]
+Yuna 20250001 100
+Zoe 20250003 100
+Xavier 20250002 59
+[less<int> / scoreOrder]
+less<int> : 59 100 100
+scoreOrder: 100 100 59
+[addScores]
+bonus +0: 100 100 59
+[AtLeast / bothTrue / flip]
+passed   : 1 1 0
+submitted: 1 1 1
+eligible : 1 1 0
+retake   : Xavier
+=== Problem 3: STL Container Adapters ===
+[stack<string> (deque)]
+type a -> "a" (undo=1, redo=0)
+type b -> "a b" (undo=2, redo=0)
+type c -> "a b c" (undo=3, redo=0)
+undo -> "a b" (undo=2, redo=1)
+undo -> "a" (undo=1, redo=2)
+undo -> "" (undo=0, redo=3)
+undo -> nothing to undo
+redo -> "a" (undo=1, redo=2)
+[stack<string, vector<string>>]
+final: "a" (undo=1, redo=2)
+[stack<string, list<string>>]
+final: "a" (undo=1, redo=2)
+[queue<Job> (deque)]
+add Solo(3) -> front=Solo, back=Solo, size=1
+run -> Solo done at t=3 (size=0)
+run -> nothing to run
+[queue<Job, list<Job>>]
+final: done = Solo, t=3, waiting=0

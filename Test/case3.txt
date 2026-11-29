@@ -1,0 +1,25 @@
+[Problem 1]
+-2
+4 3 -4 6 0
+-1
+10 20
+[Problem 2]
+3
+Zoe 20250003 100 1
+Yuna 20250001 100 1
+Xavier 20250002 59 1
+0
+[Problem 3]
+8
+type a
+type b
+type c
+undo
+undo
+undo
+undo
+redo
+3
+add Solo 3
+run
+run

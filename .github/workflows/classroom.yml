@@ -1,0 +1,73 @@
+name: GitHub Classroom Workflow
+
+on: [push]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile and run test cases (Problems 1-3, compiled separately)
+        run: |
+          for i in 1 2 3; do
+            g++ -DPROBLEM=$i main.cpp problem$i.cpp \
+                -o hw12_p$i -std=c++17 -fsanitize=address -g || rm -f hw12_p$i
+          done
+          for j in 1 2 3; do
+            : > Test/output${j}.txt
+            for i in 1 2 3; do
+              if [ -x hw12_p$i ]; then
+                ./hw12_p$i Test/case${j}.txt >> Test/output${j}.txt \
+                  || echo "=== Problem $i: (run error)" >> Test/output${j}.txt
+              else
+                echo "=== Problem $i: (compile error)" >> Test/output${j}.txt
+              fi
+            done
+          done
+
+      - name: Problem 1
+        id: prob1
+        uses: education/autograding-command-grader@v1
+        with:
+          test-name: Problem 1
+          setup-command: ''
+          command: bash Test/check.sh 1
+          timeout: 10
+          max-score: 20
+
+      - name: Problem 2
+        id: prob2
+        uses: education/autograding-command-grader@v1
+        with:
+          test-name: Problem 2
+          setup-command: ''
+          command: bash Test/check.sh 2
+          timeout: 10
+          max-score: 20
+
+      - name: Problem 3
+        id: prob3
+        uses: education/autograding-command-grader@v1
+        with:
+          test-name: Problem 3
+          setup-command: ''
+          command: bash Test/check.sh 3
+          timeout: 10
+          max-score: 20
+
+      - name: Autograding Reporter
+        uses: education/autograding-grading-reporter@v1
+        env:
+          PROB1_RESULTS: "${{steps.prob1.outputs.result}}"
+          PROB2_RESULTS: "${{steps.prob2.outputs.result}}"
+          PROB3_RESULTS: "${{steps.prob3.outputs.result}}"
+        with:
+          runners: prob1,prob2,prob3

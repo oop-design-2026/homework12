@@ -1,0 +1,71 @@
+=== Problem 1: Functor ===
+[Multiplier / Adder]
+twice(7) = 14
+timesK(7) = 35
+plus10(7) = 17
+[applyEach]
+square: 9 0 64 4 25 1
+timesK: -15 0 40 10 25 -5
+minus1: -4 -1 7 1 4 -2
+[Accumulator]
+running: -3 -3 5 7 12 11
+total = 11, count = 6
+[CloserTo]
+closer to 2: 2 0 -1 5 -3 8
+[InRange<T>]
+data in [-1, 3] = 3
+normal temps = 3
+words in [b, h] = 3
+=== Problem 2: STL Functors ===
+[Sort by name]
+Eve 20231010 78
+Frank 20231002 95
+Grace 20231007 78
+Henry 20231001 60
+Iris 20231005 49
+[Sort by id]
+Henry 20231001 60
+Frank 20231002 95
+Iris 20231005 49
+Grace 20231007 78
+Eve 20231010 78
+[Sort by score]
+Frank 20231002 95
+Grace 20231007 78
+Eve 20231010 78
+Henry 20231001 60
+Iris 20231005 49
+[less<int> / scoreOrder]
+less<int> : 49 60 78 78 95
+scoreOrder: 95 78 78 60 49
+[addScores]
+bonus +10: 88 105 88 70 59
+[AtLeast / bothTrue / flip]
+passed   : 1 1 1 1 0
+submitted: 1 1 1 0 1
+eligible : 1 1 1 0 0
+retake   : Henry Iris
+=== Problem 3: STL Container Adapters ===
+[stack<string> (deque)]
+undo -> nothing to undo
+type I -> "I" (undo=1, redo=0)
+type love -> "I love" (undo=2, redo=0)
+type OOP -> "I love OOP" (undo=3, redo=0)
+undo -> "I love" (undo=2, redo=1)
+undo -> "I" (undo=1, redo=2)
+type C++ -> "I C++" (undo=2, redo=0)
+redo -> nothing to redo
+[stack<string, vector<string>>]
+final: "I C++" (undo=2, redo=0)
+[stack<string, list<string>>]
+final: "I C++" (undo=2, redo=0)
+[queue<Job> (deque)]
+run -> nothing to run
+add P1(4) -> front=P1, back=P1, size=1
+add P2(7) -> front=P1, back=P2, size=2
+add P3(3) -> front=P1, back=P3, size=3
+run -> P1 done at t=4 (size=2)
+add P4(1) -> front=P2, back=P4, size=3
+run -> P2 done at t=11 (size=2)
+[queue<Job, list<Job>>]
+final: done = P1 P2, t=11, waiting=2
