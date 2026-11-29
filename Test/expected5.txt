@@ -1,0 +1,24 @@
+=== Problem 5: Adapter Pattern ===
+[StackAdapter<int>]
+push 10, 20, 30
+top = 30, size = 3
+after pop: top = 20, size = 2
+empty = 0
+[StackAdapter<string>]
+pop order: c b a
+[Client: isBalanced with ArrayStack<char>]
+(a+b)*[c-d] -> balanced
+{[(])} -> not balanced
+((a+b) -> not balanced
+a+b) -> not balanced
+{x[y(z)]} -> balanced
+[Client: isBalanced with StackAdapter<char>]
+(a+b)*[c-d] -> balanced
+{[(])} -> not balanced
+((a+b) -> not balanced
+a+b) -> not balanced
+{x[y(z)]} -> balanced
+[transfer: ArrayStack -> StackAdapter]
+src top = 3, size = 3
+src empty = 1, dst size = 3
+dst pop order: 1 2 3

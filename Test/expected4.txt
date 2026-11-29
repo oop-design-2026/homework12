@@ -1,0 +1,24 @@
+=== Problem 4: Iterator Pattern ===
+[SimpleVectorIterator]
+10
+20
+30
+vec: 10 20 30 40
+[Independent iterators]
+it1 -> 10
+it1 -> 20
+it2 -> 10
+it1 -> 30
+it2 -> 20
+it1 -> 40
+it1.hasNext = 0, it2.hasNext = 1
+[ListCollection<string>]
+names: Alice Bob Charlie
+[Same interface, different containers]
+SimpleVector<string>: red green blue
+ListCollection<string>: red green blue
+sum(SimpleVector<int>)   = 100
+sum(ListCollection<int>) = 100
+[Empty container]
+SimpleVector<double>: (empty)
+ListCollection<double>: (empty)

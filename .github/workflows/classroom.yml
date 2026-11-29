@@ -33,6 +33,18 @@ jobs:
             done
           done
 
+      - name: Compile and run Problem 4
+        run: |
+          g++ problem4.cpp -o hw12_p4 -std=c++17 -fsanitize=address -g \
+            && ./hw12_p4 > Test/output4.txt \
+            || echo "(compile/run error)" > Test/output4.txt
+
+      - name: Compile and run Problem 5
+        run: |
+          g++ problem5.cpp -o hw12_p5 -std=c++17 -fsanitize=address -g \
+            && ./hw12_p5 > Test/output5.txt \
+            || echo "(compile/run error)" > Test/output5.txt
+
       - name: Problem 1
         id: prob1
         uses: education/autograding-command-grader@v1
@@ -63,11 +75,33 @@ jobs:
           timeout: 10
           max-score: 20
 
+      - name: Problem 4
+        id: prob4
+        uses: education/autograding-command-grader@v1
+        with:
+          test-name: Problem 4
+          setup-command: ''
+          command: bash Test/check.sh 4
+          timeout: 10
+          max-score: 20
+
+      - name: Problem 5
+        id: prob5
+        uses: education/autograding-command-grader@v1
+        with:
+          test-name: Problem 5
+          setup-command: ''
+          command: bash Test/check.sh 5
+          timeout: 10
+          max-score: 20
+
       - name: Autograding Reporter
         uses: education/autograding-grading-reporter@v1
         env:
           PROB1_RESULTS: "${{steps.prob1.outputs.result}}"
           PROB2_RESULTS: "${{steps.prob2.outputs.result}}"
           PROB3_RESULTS: "${{steps.prob3.outputs.result}}"
+          PROB4_RESULTS: "${{steps.prob4.outputs.result}}"
+          PROB5_RESULTS: "${{steps.prob5.outputs.result}}"
         with:
-          runners: prob1,prob2,prob3
+          runners: prob1,prob2,prob3,prob4,prob5

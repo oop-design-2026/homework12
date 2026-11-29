@@ -7,7 +7,7 @@
 
 - **Problem 1 ~ 3**: `main.cpp` + `problem{n}.cpp` 를 문제별로 따로 컴파일하여 자동 채점됩니다.
   (한 문제가 컴파일되지 않아도 나머지 문제는 채점됩니다.)
-- **Problem 4 ~ 5**: 각 파일을 단독으로 컴파일합니다. 채점 스크립트로 채점하지 않으므로, 아래 **기대 출력**과 직접 비교하세요.
+- **Problem 4 ~ 5**: 각 파일을 단독으로 컴파일하며, 고정 출력과 비교하여 채점됩니다.
 - 모든 문제에서 구현할 Class 의 선언은 제공되지 않으므로, 구현하기 전에는 컴파일되지 않습니다.
 
 ---
@@ -39,15 +39,17 @@ homework12/
 ├── problem3.cpp          ← Problem 3 구현 (STL Container Adapters)
 ├── problem4.cpp          ← Problem 4 구현 (Iterator Pattern) — 단독 컴파일
 ├── problem5.cpp          ← Problem 5 구현 (Adapter Pattern) — 단독 컴파일
-├── test12.sh             ← Problem 1~3 채점 스크립트 (macOS / Linux)
-├── test12.bat            ← Problem 1~3 채점 스크립트 (Windows)
+├── test12.sh             ← 채점 스크립트 (macOS / Linux)
+├── test12.bat            ← 채점 스크립트 (Windows)
 └── Test/
     ├── case1.txt         ← 테스트 케이스 1 입력 ([Problem n] 구역별 입력)
     ├── case2.txt         ← 테스트 케이스 2 입력
     ├── case3.txt         ← 테스트 케이스 3 입력
     ├── expected1.txt     ← 테스트 케이스 1 기대 출력
     ├── expected2.txt     ← 테스트 케이스 2 기대 출력
-    └── expected3.txt     ← 테스트 케이스 3 기대 출력
+    ├── expected3.txt     ← 테스트 케이스 3 기대 출력
+    ├── expected4.txt     ← Problem 4 기대 출력
+    └── expected5.txt     ← Problem 5 기대 출력
 ```
 
 ---
@@ -364,11 +366,15 @@ rem Windows
 test12.bat
 ```
 
-Problem 1 ~ 3 의 `PASS` / `FAIL` 을 출력합니다. (테스트 케이스 3개 비교)
+문제별로 `PASS` / `FAIL` 을 출력합니다.
 
-- `test12.sh` 와 GitHub Actions 는 문제별로 따로 컴파일하므로, 한 문제의 컴파일 에러가 다른 문제의 채점에 영향을 주지 않습니다.
+| 문제 | 채점 방식 |
+|---|---|
+| Problem 1 ~ 3 | `main.cpp + problem{n}.cpp` 컴파일, 테스트 케이스 3개 비교 |
+| Problem 4 ~ 5 | 각 `problem{n}.cpp` 단독 컴파일, 고정 출력 비교 |
+
+- `test12.sh` 와 GitHub Actions 는 Problem 1 ~ 3 을 문제별로 따로 컴파일하므로, 한 문제의 컴파일 에러가 다른 문제의 채점에 영향을 주지 않습니다.
 - `test12.bat` 은 `problem1~3.cpp` 를 함께 컴파일하므로, 한 문제라도 컴파일되지 않으면 세 문제 모두 `FAIL` 로 표시됩니다.
-- Problem 4 ~ 5 는 스크립트로 채점하지 않습니다. 직접 컴파일하여 실행한 뒤 위의 기대 출력과 비교하세요.
 
 ---
 
